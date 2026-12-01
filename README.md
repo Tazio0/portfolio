@@ -1,68 +1,215 @@
-# Tazio Petersen — Portfolio
 
-A minimalist, framework-free developer portfolio with two ways to explore selected work: **The Index**, an accessible project directory, and **The Experience**, a Three.js mechanical-keyboard interface.
+<div align="center">
 
-Live site: https://portfolio.petersentazio.workers.dev/
+# Portfolio.
 
-## Architecture
+**SOFTWARE · SYSTEMS · DESIGN**
 
-```text
-public/
-  index.html                  Semantic HTML, routing shell and sharing metadata
-  styles.css                  Responsive layout, design tokens and 2D fallback
-  projects.js                 Curated project content, architecture and colours
-  app.js                      Navigation, project articles, contact and UI state
-  keyboard.js                 3D geometry, camera, audio and interaction engine
-  vendor/
-    three-r128.min.js         Exact pinned upstream Three.js r128 distribution
-    three-LICENSE.txt         MIT license for the vendored dependency
-  favicon.svg
-  social-preview.png
-  Tazio_Petersen_Technical_CV.pdf
-wrangler.jsonc                Cloudflare Workers static asset configuration
-```
+Two perspectives. The same body of work.
 
-No bundler, database, package installation or API credentials are required. Three.js is loaded only when the Experience is opened. Its version is pinned and its bytes are checked using Subresource Integrity. The animation loop runs only while the Experience is visible; tab visibility and navigation pause it. The 2D fallback retains project navigation and switch inspection if WebGL or Three.js is unavailable. GitHub metadata is requested for accessible public repositories and degrades gracefully if unavailable. Example terminal outputs are local simulations, not live services.
+[tazio.is-a.dev](https://tazio.is-a.dev/)
 
-## Run locally
+<br>
 
-From the repository root:
+![HTML5](https://img.shields.io/badge/HTML5-D9CEC5?style=flat-square&logo=html5&logoColor=2B2723)
+![CSS3](https://img.shields.io/badge/CSS3-D9CEC5?style=flat-square&logo=css&logoColor=2B2723)
+![JavaScript](https://img.shields.io/badge/JavaScript-D9CEC5?style=flat-square&logo=javascript&logoColor=2B2723)
+![Three.js](https://img.shields.io/badge/Three.js-D9CEC5?style=flat-square&logo=threedotjs&logoColor=2B2723)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-D9CEC5?style=flat-square&logo=cloudflare&logoColor=2B2723)
 
-```sh
+</div>
+
+---
+
+## The concept
+
+I wanted to build a portfolio that felt like my own.
+
+Rather than treating a mechanical keyboard as a visual theme, I decided to make it the actual interface for exploring my work. The result brings together two of my interests: software engineering and mechanical keyboards.
+
+Built from scratch using HTML, CSS, JavaScript and Three.js, without a frontend framework.
+
+## Two perspectives
+
+### The Index
+
+A straightforward overview of my selected projects, their technical foundations, architecture and engineering contributions.
+
+<!-- Add a screenshot of The Index here. -->
+
+### The Experience
+
+An interactive 3D mechanical keyboard inspired by the KICK75.
+
+Each highlighted key represents a project. Selecting a key reveals an exploded mechanical switch, with its individual components representing different aspects of the project.
+
+The keyboard supports free camera movement, zooming, panning and synthesised mechanical audio.
+
+<!-- Add a screenshot of The Experience here. -->
+
+## Engineering
+
+The visual experience is only one part of the project. Considerable attention has also been given to performance, accessibility and maintainability.
+
+| Component | Implementation |
+| :--- | :--- |
+| Rendering | Three.js and WebGL |
+| Geometry | Procedural geometry and CAD-derived switch components |
+| Audio | Web Audio API |
+| Animations | Frame-independent movement and smooth transitions |
+| Performance | Lazy-loaded 3D engine and visibility-aware rendering |
+| Accessibility | Keyboard navigation and reduced-motion support |
+| Compatibility | Interactive 2D fallback |
+| Project data | Centralised, manually curated catalogue |
+| Dependencies | Locally hosted and integrity-verified Three.js |
+| Deployment | Cloudflare |
+
+The 3D rendering loop pauses when the visitor leaves The Experience or switches browser tabs. Both portfolio modes share the same project data, keeping the content consistent without duplicating maintenance.
+
+## Selected work
+
+| Project | Focus |
+| :--- | :--- |
+| Lineage | Linux runtime security and process monitoring |
+| SolGuard | Intent-aware Solana transaction verification |
+| Nulltrace | Threat intelligence and data visualisation |
+| CineSync | Real-time screen sharing and synchronisation |
+| Avenra | Secure support systems and backend engineering |
+
+Further technical details, architecture diagrams and repository links are available within the portfolio.
+
+## Getting started
+
+No build system, database or API credentials are required to run the portfolio locally.
+
+```bash
+git clone https://github.com/Tazio0/portfolio.git
+cd portfolio
 python3 -m http.server 8000 --directory public
 ```
 
-Open http://localhost:8000/. Use a local server rather than opening the HTML directly because the site loads separate assets.
+Open `http://localhost:8000` in your browser.
 
-## Interactions
+---
 
-- The Index: browse project entries and read technical articles.
-- The Experience: orbit, pan, zoom, select project-labelled keys, inspect switch layers, and return to the keyboard.
-- Reset view, auto-rotate and optional mechanical audio are provided in the Experience.
-- Keyboard navigation, reduced-motion preferences and a 2D fallback are supported.
-- Hidden interactions are intentionally not documented here.
+<details>
+<summary><strong>Repository structure</strong></summary>
 
-## Add a project manually
+<br>
 
-Edit `public/projects.js`. Choose an unused letter key (e.g. `KeyW`); keep the key code and `key` property consistent.
+```text
+portfolio/
+├── public/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── projects.js
+│   ├── keyboard.js
+│   ├── favicon.svg
+│   ├── social-preview.png
+│   ├── Tazio_Petersen_CV.pdf
+│   └── vendor/
+│       ├── three-r128.min.js
+│       └── three-LICENSE.txt
+├── wrangler.jsonc
+└── README.md
+```
 
-1. Add the project to `PROJECTS` with its unique two-digit number, name, category, overview, stack, engineering contribution and repository URL.
-2. Add a matching entry to `PROJECT_DETAILS` with architecture flow, engineering notes, and optional public repository slug (`repo: 'owner/name'`) and evidence URL.
-3. Add a matching `PROJECT_EDITORIAL` entry with project type and problem/approach.
-4. Optionally add a Chroma accent in `PROJECT_COLOURS` and shorter directory text in `directorySummaries`.
+| File | Responsibility |
+| :--- | :--- |
+| `index.html` | Semantic markup and metadata |
+| `styles.css` | Design system, responsive layouts and visual styling |
+| `app.js` | Routing, interactions and application state |
+| `projects.js` | Project content and technical documentation |
+| `keyboard.js` | 3D geometry, rendering, camera and audio |
+| `vendor/` | Locally hosted dependencies |
+| `wrangler.jsonc` | Cloudflare deployment configuration |
 
-Both views, the project count and project-key legend use the curated data automatically. Existing keyboard letters have reserved interactions; do not replace existing project mappings or special-key behaviour. Mark private repositories with `privateRepo: true`; publish only information that is safe to disclose.
+</details>
 
-## Deploy
+<details>
+<summary><strong>Adding a project</strong></summary>
 
-- **Cloudflare Workers:** use `npx wrangler deploy`. The existing Wrangler configuration serves `public/`.
-- **Cloudflare Pages:** framework preset None, no build command, output directory `public`, production branch `main`.
-- On the configured Git integrations, pushing to `main` triggers redeployment. Update the canonical URL and all absolute sharing URLs in `index.html` if the preferred production domain changes.
+<br>
 
-## Dependency maintenance
+Projects are manually curated through `public/projects.js`.
 
-Three.js r128 is intentionally retained for compatibility with the current CAD geometry, colour management and renderer. Upgrading to a current release is a separate migration requiring visual and interaction regression tests; newer releases remove the legacy global build and change renderer APIs. To replace the vendor asset, verify the exact upstream release, preserve the MIT license, update `THREE_ASSET.integrity` and the revision check in `app.js`, and test both routes, camera, project extraction, Chroma and WebGL fallback.
+Choose an unused keyboard letter and add the relevant project information to:
 
-## Credits
+- `PROJECTS`
+- `PROJECT_DETAILS`
+- `PROJECT_EDITORIAL`
+- `PROJECT_COLOURS` (optional)
+- `directorySummaries` (optional)
 
-Three.js — MIT, upstream release r128. The KICK75-inspired keyboard and magnetic switch visualisation are portfolio representations, with CAD-derived exterior geometry and reconstructed internal parts. The website has no affiliation with the keyboard or switch manufacturers.
+The Index, project counter, keyboard assignments and project articles are generated from the central project catalogue.
+
+Private repositories can be marked with `privateRepo: true`.
+
+</details>
+
+<details>
+<summary><strong>Performance and compatibility</strong></summary>
+
+<br>
+
+Three.js is loaded only when The Experience is opened.
+
+The animation lifecycle is managed according to the active portfolio route and browser tab visibility, preventing unnecessary background rendering.
+
+When WebGL or Three.js is unavailable, the application provides an interactive 2D fallback that retains access to project information.
+
+Public GitHub repository metadata is retrieved when available and degrades gracefully when requests fail.
+
+Reduced-motion preferences are respected throughout the experience.
+
+</details>
+
+<details>
+<summary><strong>Deployment</strong></summary>
+
+<br>
+
+The portfolio is hosted on Cloudflare.
+
+Cloudflare Pages configuration:
+
+| Setting | Value |
+| :--- | :--- |
+| Framework preset | None |
+| Production branch | `main` |
+| Build command | None |
+| Output directory | `public` |
+
+Alternatively, deploy using Cloudflare Workers:
+
+```bash
+npx wrangler deploy
+```
+
+</details>
+
+<details>
+<summary><strong>Dependencies and credits</strong></summary>
+
+<br>
+
+Three.js r128 is locally hosted and version-pinned, with Subresource Integrity verification. The original MIT licence is included in the repository.
+
+The current version is retained for compatibility with the existing rendering implementation and geometry.
+
+The mechanical keyboard is inspired by the KICK75. The magnetic switch visualisation combines CAD-derived exterior geometry with reconstructed internal components.
+
+This project is independent and is not affiliated with the keyboard or switch manufacturers.
+
+</details>
+
+---
+
+<div align="center">
+
+Designed and developed by **Tazio Petersen**.
+
+[Portfolio](https://tazio.is-a.dev/) · [GitHub](https://github.com/Tazio0) · [LinkedIn](https://www.linkedin.com/in/taziopetersen/)
+
+</div>
