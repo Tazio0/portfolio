@@ -21,7 +21,7 @@ function referenceKeyPalette(k){
  if(k.code==='Escape')return {bg:'#49A744',fg:'#FFFFFF'};
  if(k.code==='Enter')return {bg:'#2861C9',fg:'#FFFFFF'};
  if(k.code==='Space')return {bg:'#F3C421',fg:'#49401D'};
- if(k.code==='Knob')return {bg:'#DF5146',fg:'#FFFFFF'};
+ if(k.code==='Knob')return {bg:'#D62828',fg:'#FFFFFF'};
  if(PROJECTS[k.code])return {bg:'#F2F3F0',fg:'#2456AD'};
  if(k.tone==='mid'||k.tone==='dark'||k.isSpacer)return {bg:'#A9B4B0',fg:'#273431'};
  return {bg:'#F2F3F0',fg:'#596360'};
