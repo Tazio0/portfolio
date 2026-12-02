@@ -1,6 +1,29 @@
-/* Voronoi background — vanilla WebGL port of the dithercn Voronoi field.
-   Foam variant, Bayer 4x4, scale 1, wall 1.5, drift 1, cell 3, speed 1.
-   Uses the same three-colour palette as the supplied VoronoiDemo. */
+/*
+ * Voronoi field and shared dither shader helpers adapted from dithercn.
+ * Copyright (c) 2026 Leo
+ * Copyright (c) 2026 Shadcn Labs (startercn, which this project is based on)
+ * Source: https://github.com/opencoredev/dithercn
+ *
+ * MIT License
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 (() => {
   const canvas = document.getElementById("voronoi-bg");
   if (!canvas) return;
