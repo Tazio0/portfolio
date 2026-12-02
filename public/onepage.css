@@ -130,3 +130,23 @@ h1,h2,h3,h4,h5,h6{font-family:var(--sans)}
 @media(prefers-reduced-motion:reduce){
   .dither-text-paint{transition:none}
 }
+
+
+/* Full-bleed Voronoi background, behind the existing portfolio interface. */
+:root{--voronoi-paper:var(--paper);--voronoi-tint:var(--ink)}
+html.chroma-palette{--voronoi-paper:#E5F0E9;--voronoi-tint:#2859AD}
+body{background-image:none!important}
+html.chroma-palette body{background-image:none!important}
+body>.shell{position:relative;z-index:1}
+#voronoi-bg{
+  position:fixed;
+  inset:0;
+  display:block;
+  width:100vw;
+  height:100vh;
+  z-index:0;
+  pointer-events:none;
+  image-rendering:pixelated;
+}
+#voronoi-bg[data-state="fallback"]{background-color:var(--voronoi-paper)}
+@media(prefers-reduced-motion:reduce){#voronoi-bg{image-rendering:auto}}
