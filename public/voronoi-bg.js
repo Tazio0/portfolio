@@ -234,7 +234,6 @@
   let frame = 0;
   let inView = false;
   let visible = document.visibilityState === "visible";
-  let disposed = false;
 
   function updatePalette() {
     const colors = readPalette();
@@ -249,7 +248,7 @@
   }
 
   function draw(atTime) {
-    if (disposed || !columns || !rows || gl.isContextLost()) return;
+    if (!columns || !rows || gl.isContextLost()) return;
     gl.useProgram(program);
     gl.viewport(0, 0, columns, rows);
     gl.activeTexture(gl.TEXTURE0);
@@ -340,18 +339,5 @@
   updatePalette();
   resize();
   // IntersectionObserver's first callback starts the frame loop.
-  window.addEventListener("pagehide", () => {
-    disposed = true;
-    stop();
-    resizeObserver.disconnect();
-    intersectionObserver.disconnect();
-    themeObserver.disconnect();
-    reducedQuery.removeEventListener?.("change", onReducedMotion);
-    document.removeEventListener("visibilitychange", onVisibility);
-    window.removeEventListener("resize", resize);
-    gl.deleteTexture(thresholdTexture);
-    gl.deleteTexture(paletteTexture);
-    gl.deleteBuffer(buffer);
-    gl.deleteProgram(program);
-  }, { once: true });
+
 })();
