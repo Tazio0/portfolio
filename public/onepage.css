@@ -69,3 +69,15 @@ body.inspect #experience .drawer .layer-list{grid-template-columns:1fr}
 #experience .quick button{min-height:24px}
 }
 @media(prefers-reduced-motion:reduce){#experience .stage{transition:none}}
+
+
+/* Restrained intro scramble: the final characters keep their exact layout slots. */
+.intro h1.scramble-text{font-size:clamp(28px,7.2vw,54px)}
+.scramble-text{--scramble-accent:var(--taupe)}
+.scramble-slot{position:relative;display:inline-block;vertical-align:baseline;white-space:pre}
+.scramble-real{display:inline-block;opacity:1;transition:opacity 65ms linear}
+.scramble-effect{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.scramble-effect[hidden]{display:none!important}
+.scramble-block{position:absolute;inset:0;background:var(--scramble-accent);mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
+.scramble-glyph{position:relative;color:var(--scramble-accent);font:inherit;line-height:inherit;white-space:pre}
+@media(prefers-reduced-motion:reduce){.scramble-real{transition:none}}
