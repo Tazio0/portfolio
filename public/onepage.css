@@ -81,3 +81,10 @@ body.inspect #experience .drawer .layer-list{grid-template-columns:1fr}
 .scramble-block{position:absolute;inset:0;background:var(--scramble-accent);mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
 .scramble-glyph{position:relative;color:var(--scramble-accent);font:inherit;line-height:inherit;white-space:pre}
 @media(prefers-reduced-motion:reduce){.scramble-real{transition:none}}
+
+
+/* Portfolio typography: DM Sans for the interface, IBM Plex Mono for technical metadata. */
+body{font-family:var(--sans);font-weight:400;letter-spacing:-.008em}
+h1,h2,h3,h4,h5,h6{font-family:var(--sans)}
+.intro h1,.routes h1,.page-title,.article h1,.contact-page h1{font-weight:500;letter-spacing:-.045em}
+.micro,.eyebrow,.question,.project-type,.repo-metadata,.architecture .arch-node small,.callout,.switch-label,.cap-letter,.hint,.fallback-key,.fallback-switch button,.sample-terminal pre,.terminal-inner pre,code,kbd,pre,samp{font-family:var(--mono)}
