@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, chromium } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 async function enterPortfolio(page) {
@@ -221,4 +221,29 @@ test('all six exhibition slots remain separate across screen sizes', async ({ pa
       }
     }
   }
+});
+
+
+test('mobile no-WebGL fallback has named, readable, sufficiently large controls', async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium-desktop', 'Explicit mobile fallback viewport.');
+  const browser = await chromium.launch({args: ['--no-sandbox', '--disable-webgl']});
+  try {
+    const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4175/');
+    await expect(page.locator('body')).toHaveClass(/no-3d/);
+    await expect(page.locator('#opening-flight')).toBeHidden();
+    await expect(page.locator('#fallback').getByRole('button',{name:'Space',exact:true})).toHaveCount(1);
+    await expect(page.locator('#fallback').getByRole('button',{name:'Status display',exact:true})).toHaveCount(1);
+    const smallest = await page.locator('#fallback .fallback-row button').evaluateAll(buttons => Math.min(...buttons.map(button => button.getBoundingClientRect().width)));
+    expect(smallest).toBeGreaterThanOrEqual(24);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+    const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']).analyze();
+    const failed = result.violations.filter(v=>v.impact==='critical'||v.impact==='serious'||v.id==='target-size');
+    expect(failed,JSON.stringify(failed,null,2)).toEqual([]);
+    await page.locator('#copy-KeyF').click();
+    await expect(page.locator('#article-content')).toContainText('Forge');
+    await page.locator('#close').click();
+    await expect(page.locator('#domain')).toBeHidden();
+  } finally { await browser.close(); }
 });
