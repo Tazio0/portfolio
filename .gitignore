@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+.lighthouseci/
+playwright-report/
+test-results/
+.backups/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+/node_modules

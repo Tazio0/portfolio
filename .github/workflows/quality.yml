@@ -1,0 +1,68 @@
+name: Portfolio quality checks
+
+on:
+  push:
+    branches:
+      - main
+      - 'performance/**'
+      - 'production/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Typecheck and production build
+        run: npm run build
+
+      - name: Verify static deployment snapshot
+        run: diff -qr dist public
+
+      - name: End-to-end, mobile and accessibility tests
+        run: npm run test:e2e
+
+      - name: 3D frame-time benchmark
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4176 > /tmp/portfolio-preview.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4176/ >/dev/null; then break; fi
+            sleep 2
+          done
+          CI=true BENCH_URL=http://127.0.0.1:4176/ npm run benchmark:fps | tee fps-report.json
+
+      - name: Lighthouse mobile audit
+        run: npm run test:lighthouse
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-quality-reports
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/
+            fps-report.json
+          if-no-files-found: ignore
+          retention-days: 14

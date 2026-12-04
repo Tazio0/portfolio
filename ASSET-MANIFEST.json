@@ -1,0 +1,184 @@
+[
+  {
+    "index": 0,
+    "path": "/assets/keyboard-poster-dark.webp",
+    "bytes": 23898,
+    "sha256": "82a4ac181aefbc96",
+    "extension": "webp"
+  },
+  {
+    "index": 1,
+    "path": "/assets/keyboard-poster.webp",
+    "bytes": 18226,
+    "sha256": "b76486fd690ea9c3",
+    "extension": "webp"
+  },
+  {
+    "index": 3,
+    "path": "/assets/meow/01.webp",
+    "bytes": 92456,
+    "sha256": "3ca8de8037ababf9",
+    "extension": "webp"
+  },
+  {
+    "index": 4,
+    "path": "/assets/meow/02.webp",
+    "bytes": 57662,
+    "sha256": "6b618a01dacc1009",
+    "extension": "webp"
+  },
+  {
+    "index": 5,
+    "path": "/assets/meow/03.webp",
+    "bytes": 47768,
+    "sha256": "8a57960db1659a55",
+    "extension": "webp"
+  },
+  {
+    "index": 6,
+    "path": "/assets/meow/04.webp",
+    "bytes": 75024,
+    "sha256": "01d77a91fabb3917",
+    "extension": "webp"
+  },
+  {
+    "index": 7,
+    "path": "/assets/meow/05.webp",
+    "bytes": 62022,
+    "sha256": "6d754553ce0a8fb0",
+    "extension": "webp"
+  },
+  {
+    "index": 8,
+    "path": "/assets/meow/06.webp",
+    "bytes": 116282,
+    "sha256": "726eeeed157cfc5f",
+    "extension": "webp"
+  },
+  {
+    "index": 9,
+    "path": "/assets/og-portfolio.png",
+    "bytes": 114283,
+    "sha256": "fb575c1ea02d217b",
+    "extension": "png"
+  },
+  {
+    "index": 11,
+    "path": "/assets/photography/01-morning-light.webp",
+    "bytes": 108056,
+    "sha256": "a0e2ff496260e750",
+    "extension": "webp"
+  },
+  {
+    "index": 12,
+    "path": "/assets/photography/02-looking-up.webp",
+    "bytes": 117114,
+    "sha256": "0031b1410b55d4d7",
+    "extension": "webp"
+  },
+  {
+    "index": 13,
+    "path": "/assets/photography/03-blue-study.webp",
+    "bytes": 91124,
+    "sha256": "152a47c66af04d0c",
+    "extension": "webp"
+  },
+  {
+    "index": 14,
+    "path": "/assets/photography/04-small-things.webp",
+    "bytes": 90446,
+    "sha256": "649e3269905aab9e",
+    "extension": "webp"
+  },
+  {
+    "index": 15,
+    "path": "/assets/photography/05-still-water.webp",
+    "bytes": 73204,
+    "sha256": "2dd69f72e0873f66",
+    "extension": "webp"
+  },
+  {
+    "index": 16,
+    "path": "/assets/photography/06-the-last-light.webp",
+    "bytes": 180376,
+    "sha256": "ec7a776554bee4ca",
+    "extension": "webp"
+  },
+  {
+    "index": 17,
+    "path": "/assets/photography/07-after-dark.webp",
+    "bytes": 176190,
+    "sha256": "2ffe7e3d6bb96d68",
+    "extension": "webp"
+  },
+  {
+    "index": 18,
+    "path": "/assets/photography/08-above-the-city.webp",
+    "bytes": 112550,
+    "sha256": "23b93b62003f51e6",
+    "extension": "webp"
+  },
+  {
+    "index": 20,
+    "path": "/assets/project-materials/cinesync.webp",
+    "bytes": 33498,
+    "sha256": "43a95121c49a6c6e",
+    "extension": "webp"
+  },
+  {
+    "index": 21,
+    "path": "/assets/project-materials/forge.webp",
+    "bytes": 6192,
+    "sha256": "86c1c4348d21dec9",
+    "extension": "webp"
+  },
+  {
+    "index": 22,
+    "path": "/assets/project-materials/lineage.webp",
+    "bytes": 28694,
+    "sha256": "d4a16ec54f2ad3c5",
+    "extension": "webp"
+  },
+  {
+    "index": 23,
+    "path": "/assets/project-materials/nulltrace.webp",
+    "bytes": 15762,
+    "sha256": "1356b29953ce5aff",
+    "extension": "webp"
+  },
+  {
+    "index": 24,
+    "path": "/assets/project-materials/solguard.webp",
+    "bytes": 38524,
+    "sha256": "b36a691b985e1c71",
+    "extension": "webp"
+  },
+  {
+    "index": 26,
+    "path": "/assets/project-screenshots/forge-activity.png",
+    "bytes": 31002,
+    "sha256": "8d3db0124627dd1d",
+    "extension": "png"
+  },
+  {
+    "index": 27,
+    "path": "/assets/project-screenshots/forge-dashboard.png",
+    "bytes": 179092,
+    "sha256": "63f04f757b847871",
+    "extension": "png"
+  },
+  {
+    "index": 28,
+    "path": "/assets/project-screenshots/forge-mobile.png",
+    "bytes": 143431,
+    "sha256": "55e4096e10acf850",
+    "extension": "png"
+  },
+  {
+    "index": 29,
+    "path": "/assets/project-screenshots/lineage.png",
+    "bytes": 40511,
+    "sha256": "608f202a7afe47f8",
+    "extension": "png"
+  }
+]

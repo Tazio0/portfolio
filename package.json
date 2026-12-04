@@ -1,0 +1,26 @@
+{
+  "name": "tazio-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "lhci autorun",
+    "test": "npm run build && npm run test:e2e && npm run test:lighthouse",
+    "benchmark:fps": "node scripts/benchmark-fps.mjs"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0"
+  }
+}
