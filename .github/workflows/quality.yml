@@ -54,6 +54,23 @@ jobs:
       - name: Lighthouse mobile audit
         run: npm run test:lighthouse
 
+      - name: Print Lighthouse audit diagnostics
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const dir='.lighthouseci';
+          if (fs.existsSync(dir)) for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.json'))) {
+            const report=JSON.parse(fs.readFileSync(`${dir}/${name}`,'utf8'));
+            if(!report.audits||!report.categories) continue;
+            console.log('Lighthouse scores:',Object.fromEntries(Object.entries(report.categories).map(([key,value])=>[key,value.score])));
+            for(const ref of report.categories.accessibility.auditRefs) {
+              const audit=report.audits[ref.id];
+              if(audit.score!==null&&audit.score<1) console.log(JSON.stringify({id:audit.id,score:audit.score,items:audit.details?.items},null,2));
+            }
+          }
+          JS
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -65,4 +82,5 @@ jobs:
             .lighthouseci/
             fps-report.json
           if-no-files-found: ignore
+          include-hidden-files: true
           retention-days: 14

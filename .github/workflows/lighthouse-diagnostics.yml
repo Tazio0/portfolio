@@ -1,0 +1,39 @@
+name: Lighthouse diagnostics
+on:
+  push:
+    branches: ['production/vite-redesign-2026-12-04']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:lighthouse
+      - name: Report failing accessibility nodes
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          if(fs.existsSync('.lighthouseci')) for(const name of fs.readdirSync('.lighthouseci').filter(n=>n.endsWith('.json'))) {
+            const r=JSON.parse(fs.readFileSync('.lighthouseci/'+name,'utf8'));
+            if(!r.audits||!r.categories) continue;
+            console.log('Scores',Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])));
+            for(const ref of r.categories.accessibility.auditRefs){const a=r.audits[ref.id];if(a.score!==null&&a.score<1)console.log(JSON.stringify({id:a.id,score:a.score,items:a.details?.items},null,2));}
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-diagnostics
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
