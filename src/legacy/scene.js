@@ -31,7 +31,7 @@ const directorySummaries={KeyF:'Local-first fitness tracking, guided workouts, r
 
 const $=id=>document.getElementById(id);let chromaMode=false;
 let darkMode=false;
-try{const savedTheme=localStorage.getItem('tazio-portfolio-theme');darkMode=savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}catch{}
+try{const savedTheme=localStorage.getItem('tazio-portfolio-theme');darkMode=savedTheme==='dark';}catch{}
 document.documentElement.classList.toggle('dark-mode',darkMode);
 document.body.classList.toggle('dark-mode',darkMode);
 document.documentElement.style.colorScheme=darkMode?'dark':'light';

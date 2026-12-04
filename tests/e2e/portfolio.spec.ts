@@ -36,6 +36,17 @@ test('portfolio boots, exposes all sections and keeps its contact routes', async
   expect(keyboard?.inactiveSwitchPartGroups).toBe(0);
 });
 
+test('first visit defaults to light even with a dark system preference', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await enterPortfolio(page);
+  await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
+  await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('#theme-toggle').click();
+  await expect(page.locator('body')).toHaveClass(/dark-mode/);
+  await page.reload();
+  await expect(page.locator('body')).toHaveClass(/dark-mode/, { timeout: 60_000 });
+});
+
 test('light and dark themes switch without losing project colours', async ({ page }) => {
   await enterPortfolio(page);
   const toggle = page.locator('#theme-toggle');
