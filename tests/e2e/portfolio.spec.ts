@@ -57,9 +57,8 @@ test('project keys open and close their full-screen article', async ({ page }) =
   await lineage.click();
   await expect(page.locator('#domain')).toBeVisible();
   await expect(page.locator('#article-content')).toContainText('Lineage');
-  const activeKeyboard = await page.evaluate(() => window.__keyboardState?.());
-  expect(activeKeyboard?.activeSwitchPartsVisible).toBe(true);
-  expect(activeKeyboard?.inactiveSwitchPartGroups).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.__keyboardState?.().activeSwitchPartsVisible)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__keyboardState?.().inactiveSwitchPartGroups)).toBe(0);
   await page.waitForFunction(() => parseFloat(document.getElementById('domain')?.style.getPropertyValue('--reveal') || '0') >= 145, null, { timeout: 10_000 });
   await page.locator('#close').click();
   await expect(page.locator('#domain')).toBeHidden();
@@ -111,6 +110,8 @@ test('mobile layout does not overflow horizontally', async ({ page }, testInfo) 
 
 test('WCAG accessibility scan has no serious or critical violations', async ({ page }) => {
   await enterPortfolio(page);
+  await expect(page.locator('#hero .hero-caption')).toBeVisible();
+  await expect(page.locator('#hero .hero-caption')).toHaveCSS('opacity', '1');
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();

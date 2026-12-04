@@ -383,3 +383,7 @@ body:not(.no-3d) .exhibit-grid>.project:nth-child(3n){
 
 /* Keep the theme toggle icon-only, with its existing accessible hit target. */
 #theme-toggle,body.dark-mode #theme-toggle{border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Reveal readable hero copy atomically rather than fading text through low contrast. */
+body.intro-running #hero .hero-caption,body.intro-running #hero .hint,body.intro-running #orbit-touch,body.intro-running #key-sound{visibility:hidden;opacity:1;transition:none}
+body.intro-running.intro-revealing #hero .hero-caption{visibility:visible;opacity:1}
